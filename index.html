@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Playfair+Display:wght@500;700&family=WindSong:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Playfair+Display:wght@500;700&family=WindSong:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --linen:#f3eee3; --paper:#fffdf9; --ink:#1c1a18; --soft:#756c60; --line:#d9d0c0;
@@ -25,7 +25,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--grain),var(--linen);color:var(--ink);font:italic 500 20px/1.7 var(--text);overflow-x:clip}
+body{background:var(--grain),var(--linen);color:var(--ink);font:italic 500 20px/1.7 var(--text);overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 .label{font:600 13px/1.6 var(--text);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 .script{font:500 clamp(40px,11vw,64px)/1.5 var(--script)}
@@ -33,7 +33,7 @@ img{display:block;max-width:100%;height:auto}
 @keyframes bob{50%{translate:0 -8px}}
 
 /* ---------- cover ---------- */
-.cover{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px 40px;overflow:clip;transition:opacity .6s}
+.cover{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px 40px;overflow:hidden;overflow:clip;transition:opacity .6s}
 .cover.gone{opacity:0}
 .cover h1{font:700 clamp(38px,10.6vw,78px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin-top:8px}
 .cover h1 span{display:block;font:500 1.35em/1.45 var(--script);text-transform:none;letter-spacing:0;margin-top:-4px}
@@ -63,6 +63,7 @@ img{display:block;max-width:100%;height:auto}
 .btn{font:600 17px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:17px 34px;cursor:pointer;transition:background .3s,transform .2s}
 .btn:hover{background:var(--rose)}.btn:active{transform:scale(.96)}
 :focus-visible{outline:2px solid var(--rose);outline-offset:5px}
+.card:focus{outline:none}
 
 /* ---------- reveal on scroll ---------- */
 .rv{opacity:0;transform:var(--from,translateY(46px));transition:opacity .9s var(--d,0s),transform 1.1s var(--d,0s) var(--ease)}
@@ -80,69 +81,51 @@ img{display:block;max-width:100%;height:auto}
 .rule{width:1px;height:56px;background:var(--ink);margin:0 auto 18px;transform-origin:top}
 .rule.rv{--from:scaleY(0)}
 
-/* ---------- moments ---------- */
-.intro{text-align:center;padding:90px 24px 30px}
+/* ---------- moments along the ribbon ---------- */
+.intro{text-align:center;padding:90px 24px 26px}
 .intro h2{font:700 clamp(32px,8.6vw,58px)/1.25 var(--display);margin-top:10px;text-wrap:balance}
-.moment{position:relative;max-width:960px;margin:0 auto;padding:64px 22px}
-figcaption{position:relative}
-figcaption .script{display:block;font-size:clamp(33px,8.8vw,52px);line-height:1.4;text-wrap:balance}
-.polaroid .script{font-size:clamp(25px,6.9vw,42px)}
-.m7 .script,.m5 .script{font-size:clamp(28px,7.6vw,48px)}
-.polaroid{position:relative;background:var(--grain),var(--paper);padding:14px 14px 10px;box-shadow:0 2px 4px #5b4a3326,0 20px 36px -10px #5b4a3352}
-.polaroid>img:not(.pup){width:100%}
+.path{--gap:clamp(210px,58vw,350px);position:relative;max-width:940px;margin:0 auto;padding-top:clamp(150px,40vw,230px)}
+.thread{position:absolute;inset:0;pointer-events:none}
+.thread svg{position:absolute;display:block;color:var(--rose)}
+.tip{position:absolute;left:-13px;top:-13px;width:26px;height:26px;filter:drop-shadow(0 2px 4px #b8505a80)}
+.stop{position:relative;z-index:1;width:var(--w);margin:0 auto var(--gap) 5%;rotate:var(--r,0deg);opacity:0;transform:translateY(38px) scale(.94);transition:opacity .8s,transform 1.2s var(--ease)}
+.stop.right{margin-inline:auto 5%}
+.stop.in{opacity:1;transform:none}
+.pic{position:relative;overflow:hidden}
+.pic img{width:100%;transform:scale(1.16);transition:transform 2.2s var(--ease)}
+.in .pic img{transform:none}
+.stop .script{display:block;font-size:clamp(27px,7.2vw,46px);line-height:1.4;text-wrap:balance}
+.stop figcaption{padding-top:14px}
+.polaroid{position:relative;z-index:1;background:var(--grain),var(--paper);padding:14px 14px 10px;box-shadow:0 2px 4px #5b4a3326,0 20px 36px -10px #5b4a3352}
 .polaroid figcaption{text-align:center;padding:8px 4px 4px}
+.polaroid .script{font-size:clamp(25px,6.7vw,40px)}
 .tape::before,.tape::after{content:"";position:absolute;width:108px;height:32px;background:repeating-linear-gradient(90deg,#ffffff1f 0 3px,#0000 3px 7px),var(--tape);opacity:.82;clip-path:polygon(0 0,3% 14%,0 28%,3% 42%,0 57%,3% 71%,0 85%,3% 100%,100% 100%,97% 85%,100% 71%,97% 57%,100% 42%,97% 28%,100% 14%,97% 0);z-index:2}
-.tape::before{top:-12px;right:-30px;rotate:36deg}
-.tape::after{bottom:-8px;left:-32px;rotate:32deg}
-.tape.one::before{right:auto;left:calc(50% - 54px);top:-17px;rotate:-3deg}.tape.one::after{content:none}
-.m1 .polaroid{max-width:720px;margin:0 auto;rotate:-1.6deg}
-.stamp{position:absolute;right:-6px;bottom:52px;width:104px;color:var(--ink);z-index:3;mix-blend-mode:multiply}
-.stamp.rv{--from:scale(2.2) rotate(30deg);transition:opacity .25s .7s,transform .45s .7s cubic-bezier(.3,1.5,.6,1)}
+.tape::before{top:-14px;left:-34px;rotate:-36deg}
+.tape::after{bottom:-8px;right:-32px;rotate:-32deg}
+.tape.one::before{left:calc(50% - 54px);top:-17px;rotate:-3deg}.tape.one::after{content:none}
+.stamp{position:absolute;right:-14px;bottom:44px;width:clamp(98px,26vw,146px);color:var(--ink);z-index:3;mix-blend-mode:multiply;opacity:0;transform:scale(2.2) rotate(30deg);transition:opacity .25s .9s,transform .45s .9s cubic-bezier(.3,1.5,.6,1)}
+.in .stamp{opacity:1;transform:none}
 .stamp text{font:600 11.5px var(--text);letter-spacing:.13em;fill:currentColor}
-
-.night{position:relative;height:170vh;height:170svh;background:var(--night);color:#fbf5ea;margin:64px 0}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:100%;place-items:center}
-.pin::before{content:"";position:absolute;inset:-4%;background:url(smoke.svg) center/cover;opacity:.5}
-.pin img{position:relative;width:min(100%,640px);height:100%;object-fit:cover;object-position:50% 42%;transform:scale(var(--z,.74));filter:brightness(1.25);will-change:transform}
-.pin figcaption{position:absolute;inset:auto 0 0;padding:120px 24px 38px;text-align:center;background:linear-gradient(#0000,#0c0b0be0 62%)}
-.night .label{color:#dccfb9}
-
-.m3{display:grid;gap:26px;justify-items:center;text-align:center}
-.arch{position:relative;width:min(80vw,400px);padding:12px;border:1px solid var(--ink);border-radius:999px 999px 0 0}
-.arch img{width:100%;border-radius:999px 999px 0 0}
-
-.m4{height:auto;display:grid;justify-items:center}
-.m4 .polaroid{width:min(76vw,380px)}
-.m4 .a{rotate:-3deg;justify-self:start}
-.m4 .b{rotate:4deg;justify-self:end;width:min(62vw,310px);margin-top:14px;z-index:2}
-
-.m5{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end;max-width:760px}
-.m5 .label{writing-mode:vertical-rl;rotate:180deg;font-size:12px}
-.m5 .frame{overflow:hidden;box-shadow:0 20px 36px -10px #5b4a3352}
-.m5 .frame img{width:100%;transform:scale(1.18);transition:transform 2.4s var(--ease)}
-.m5 .in .frame img,.m5 .frame.in img{transform:none}
-.m5 figcaption{grid-column:2;text-align:right}
-
-.m6 .polaroid{width:min(74vw,360px);margin:40px auto 0;rotate:3deg}
-.m6 .pup{top:-84px;left:14px;--w:92px;z-index:-1}
-.m6{isolation:isolate}
-
-.m7{max-width:640px;text-align:center}
-.view{position:relative;overflow:hidden}
-.view img{width:100%}
+.mat{background:var(--night);padding:12px;box-shadow:0 24px 40px -12px #2a1d1080}
+.mat .pic{outline:1px solid #ffffff2e;outline-offset:5px}
+.mat img{filter:brightness(1.22)}
+.arch{padding:11px;border:1px solid var(--ink);border-radius:999px 999px 0 0;background:var(--linen)}
+.arch .pic{border-radius:999px 999px 0 0}
+.print{box-shadow:0 24px 40px -12px #5b4a3370}
+.stop>.pup{top:-86px;left:18px;--w:94px;z-index:0}
 .view i{position:absolute;width:34px;height:34px;border:solid #fff;border-width:2px 0 0 2px;top:18px;left:18px}
 .view i:nth-of-type(2){rotate:90deg;left:auto;right:18px}
 .view i:nth-of-type(3){rotate:180deg;top:auto;bottom:18px;left:auto;right:18px}
 .view i:nth-of-type(4){rotate:270deg;top:auto;bottom:18px}
-.view .rec{position:absolute;top:24px;left:64px;color:#fff;font:600 14px/1.4 var(--text);letter-spacing:.16em;text-shadow:0 0 6px #000,0 0 2px #000}
+.rec{position:absolute;top:24px;left:64px;color:#fff;font:600 14px/1.4 var(--text);letter-spacing:.16em;text-shadow:0 0 6px #000,0 0 2px #000}
 .rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4b4b;margin-right:8px;animation:blink 1.2s steps(2,jump-none) infinite}
 @keyframes blink{to{opacity:0}}
 .view::after{content:"";position:absolute;inset:0;background:#fff;opacity:0}
-.view.in::after{animation:flash .8s .5s ease-out}
+.in .view::after{animation:flash .8s .6s ease-out}
 @keyframes flash{12%{opacity:.95}to{opacity:0}}
 
 /* ---------- secret ending ---------- */
-.end{position:relative;min-height:100vh;min-height:100svh;margin-top:80px;background:var(--night);color:#fbf5ea;display:grid;place-items:center;text-align:center;padding:110px 28px;overflow:clip}
+.end{position:relative;min-height:100vh;min-height:100svh;background:var(--night);color:#fbf5ea;display:grid;place-items:center;text-align:center;padding:110px 28px;overflow:hidden;overflow:clip}
 .smoke{position:absolute;inset:-4%;background:url(smoke.svg) center/cover;opacity:.6;animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(12px,-18px) scale(1.05)}}
 .ps{position:relative;max-width:560px;font-size:clamp(25px,6.6vw,36px);line-height:1.55;visibility:hidden}
@@ -157,21 +140,14 @@ figcaption .script{display:block;font-size:clamp(33px,8.8vw,52px);line-height:1.
   body{font-size:22px}
   .side{left:34px;font-size:12px}
   .tag{top:40px;right:-6px;font-size:20px;padding:10px 40px 10px 28px}
-  .stamp{width:150px;right:-44px;bottom:70px}
-  .m3{grid-template-columns:1fr 1fr;align-items:center;text-align:left;padding-block:110px}
-  .m4{grid-template-columns:1.15fr 1fr;align-items:start;padding-block:90px}
-  .m4 .polaroid{width:100%}
-  .m4 .b{width:92%;margin-top:150px;margin-left:-50px}
-  .m6 .polaroid{width:400px}
 }
-@media (min-width:1000px){
-  .pin img{width:auto;max-width:none;object-fit:contain}
-  .pin figcaption{inset:auto auto 12vh 5vw;width:24vw;padding:0;text-align:left;background:none}
+@media (max-height:640px){
+  .cover{padding:44px 24px 20px}
+  .scene{margin:30px 0 30px;width:min(230px,62vw)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
-  .night{height:auto}.pin img{transform:none}
 }
 </style>
 </head>
@@ -212,55 +188,59 @@ figcaption .script{display:block;font-size:clamp(33px,8.8vw,52px);line-height:1.
     <h2 class="rv">Những khoảnh khắc của chúng mình</h2>
   </header>
 
-  <section class="moment m1">
-    <figure class="polaroid tape rv">
-      <img src="photos/couple.webp" width="1300" height="930" alt="Hai đứa mình chụp ảnh chung, cầm hoa hồng trắng và chú ngỗng bông">
-      <figcaption><span class="script">Hai đứa mình</span></figcaption>
-      <svg class="stamp rv" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="57" stroke-width="2"/><circle cx="60" cy="60" r="36"/></g><text><textPath href="#ring" textLength="262">HAPPY BIRTHDAY ♥ MEO YÊU ♥</textPath></text><path d="M60 76C44 65 42 53 49 49c5-3 10 1 11 6 1-5 6-9 11-6 7 4 5 16-11 27Z" fill="currentColor"/></svg>
+  <section class="path" id="path">
+    <div class="thread" id="thread" aria-hidden="true"></div>
+
+    <figure class="stop" style="--w:min(83vw,590px);--r:-1.8deg">
+      <div class="polaroid tape">
+        <div class="pic"><img src="photos/couple.webp" width="1300" height="930" alt="Hai đứa mình chụp ảnh chung, cầm hoa hồng trắng và chú ngỗng bông"></div>
+        <figcaption><span class="script">Hai đứa mình</span></figcaption>
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="57" stroke-width="2"/><circle cx="60" cy="60" r="36"/></g><text><textPath href="#ring" textLength="262">HAPPY BIRTHDAY ♥ MEO YÊU ♥</textPath></text><path d="M60 76C44 65 42 53 49 49c5-3 10 1 11 6 1-5 6-9 11-6 7 4 5 16-11 27Z" fill="currentColor"/></svg>
+      </div>
     </figure>
-  </section>
 
-  <section class="night" id="night">
-    <figure class="pin">
-      <img id="zoom" src="photos/bouquet.webp" width="757" height="1300" alt="Em ôm bó hoa trong buổi tối ấm đèn">
-      <figcaption><span class="label">Một buổi tối</span><span class="script">Em và bó hoa hôm ấy</span></figcaption>
+    <figure class="stop right" style="--w:min(68vw,380px)">
+      <div class="mat"><div class="pic"><img src="photos/bouquet.webp" width="757" height="1300" alt="Em ôm bó hoa trong buổi tối ấm đèn"></div></div>
+      <figcaption style="text-align:right"><span class="label">Một buổi tối</span><span class="script">Em và bó hoa hôm ấy</span></figcaption>
     </figure>
-  </section>
 
-  <figure class="moment m3">
-    <div class="arch rv"><img src="photos/ao-dai.webp" width="832" height="1248" loading="lazy" alt="Hai đứa mặc áo dài trắng và hồng, em cầm quạt hoa đào"></div>
-    <figcaption class="rv" style="--d:.2s"><span class="label">Áo dài trắng, áo dài hồng</span><span class="script">Đứng cạnh nhau là đẹp</span></figcaption>
-  </figure>
-
-  <section class="moment m4">
-    <figure class="polaroid tape one a rv" style="--from:translate(-60px,40px) rotate(-10deg)">
-      <img src="photos/ramen.webp" width="975" height="1300" loading="lazy" alt="Em cầm đũa cười bên hai tô ramen">
-      <figcaption><span class="script">Đi ăn với em là zui</span></figcaption>
+    <figure class="stop" style="--w:min(72vw,420px)">
+      <div class="arch"><div class="pic"><img src="photos/ao-dai.webp" width="832" height="1248" loading="lazy" alt="Hai đứa mặc áo dài trắng và hồng, em cầm quạt hoa đào"></div></div>
+      <figcaption><span class="label">Áo dài trắng, áo dài hồng</span><span class="script">Đứng cạnh nhau là đẹp</span></figcaption>
     </figure>
-    <figure class="polaroid tape one b rv" style="--from:translate(60px,40px) rotate(12deg)">
-      <img src="photos/cheers.webp" width="975" height="1300" loading="lazy" alt="Ly nước chấm che ngay mặt em đang giơ hai ngón tay">
-      <figcaption><span class="script">Cụng ly nè</span></figcaption>
+
+    <figure class="stop right" style="--w:min(70vw,410px);--r:2.6deg">
+      <div class="polaroid tape one">
+        <div class="pic"><img src="photos/ramen.webp" width="975" height="1300" loading="lazy" alt="Em cầm đũa cười bên hai tô ramen"></div>
+        <figcaption><span class="script">Đi ăn với em là zui</span></figcaption>
+      </div>
     </figure>
-  </section>
 
-  <figure class="moment m5">
-    <span class="label">Ngồi đối diện em</span>
-    <div class="frame rv"><img src="photos/dinner.webp" width="816" height="1200" loading="lazy" alt="Em mặc áo đen, cúi nhìn điện thoại bên bàn ăn tối"></div>
-    <figcaption class="rv"><span class="script">Nhìn hoài hơm chán</span></figcaption>
-  </figure>
+    <figure class="stop" style="--w:min(58vw,330px);--r:-4deg">
+      <div class="polaroid tape one">
+        <div class="pic"><img src="photos/cheers.webp" width="975" height="1300" loading="lazy" alt="Ly nước chấm che ngay mặt em đang giơ hai ngón tay"></div>
+        <figcaption><span class="script">Cụng ly nè</span></figcaption>
+      </div>
+    </figure>
 
-  <section class="moment m6">
-    <figure class="polaroid rv">
+    <figure class="stop right" style="--w:min(74vw,470px)">
+      <div class="print"><div class="pic"><img src="photos/dinner.webp" width="816" height="1200" loading="lazy" alt="Em mặc áo đen, cúi nhìn điện thoại bên bàn ăn tối"></div></div>
+      <figcaption style="text-align:right"><span class="label">Ngồi đối diện em</span><span class="script">Nhìn hoài hơm chán</span></figcaption>
+    </figure>
+
+    <figure class="stop" style="--w:min(62vw,350px);--r:-2.4deg">
       <img class="pup" src="puppy.webp" width="219" height="320" alt="">
-      <img src="photos/selfie.webp" width="731" height="1300" loading="lazy" alt="Hai đứa selfie, cười tươi và giơ hai ngón tay">
-      <figcaption><span class="script">Cười tươi như coan boà</span></figcaption>
+      <div class="polaroid">
+        <div class="pic"><img src="photos/selfie.webp" width="731" height="1300" loading="lazy" alt="Hai đứa selfie, cười tươi và giơ hai ngón tay"></div>
+        <figcaption><span class="script">Cười tươi như coan boà</span></figcaption>
+      </div>
+    </figure>
+
+    <figure class="stop right" style="--w:min(78vw,490px)">
+      <div class="print"><div class="pic view"><img src="photos/camera.webp" width="975" height="1300" loading="lazy" alt="Em đưa máy ảnh lên chụp dưới tán cây hoa giấy"><i></i><i></i><i></i><i></i><span class="rec" aria-hidden="true">REC</span></div></div>
+      <figcaption style="text-align:right"><span class="script">Tới lượt em chụp bon nè</span></figcaption>
     </figure>
   </section>
-
-  <figure class="moment m7">
-    <div class="view rv"><img src="photos/camera.webp" width="975" height="1300" loading="lazy" alt="Em đưa máy ảnh lên chụp dưới tán cây hoa giấy"><i></i><i></i><i></i><i></i><span class="rec" aria-hidden="true">REC</span></div>
-    <figcaption class="rv" style="--d:.2s;padding-top:18px"><span class="script">Tới lượt em chụp bon nè</span></figcaption>
-  </figure>
 
   <section class="end">
     <div class="smoke" aria-hidden="true"></div>
@@ -286,6 +266,204 @@ function drop(petal) {
   document.body.appendChild(b);
 }
 
+/* ---------- the ribbon ----------
+   A silk ribbon winds from photo to photo. Its route is computed from where the photos
+   really sit, and it is drawn as the reader scrolls; each photo appears when it arrives. */
+const SVG = 'http://www.w3.org/2000/svg';
+const STEP = 5;            // px between sampled points
+const PIECE = 36;          // points per separately drawn piece
+const READ_LINE = .68;     // the ribbon tip follows this height of the screen
+let ribbon = null;
+
+// Evenly spaced points along a polyline.
+function resample(raw) {
+  const len = [0];
+  for (let i = 1; i < raw.length; i++) len[i] = len[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]);
+  const total = len[len.length - 1], count = Math.max(2, Math.round(total / STEP)), out = [];
+  for (let i = 0, j = 0; i <= count; i++) {
+    const s = total * i / count;
+    while (j < raw.length - 2 && len[j + 1] < s) j++;
+    const u = (s - len[j]) / (len[j + 1] - len[j] || 1);
+    out.push([raw[j][0] + (raw[j + 1][0] - raw[j][0]) * u, raw[j][1] + (raw[j + 1][1] - raw[j][1]) * u]);
+  }
+  return {pts: out, total};
+}
+
+// Round every corner by averaging neighbours; both ends stay where they are.
+function soften(pts, reach, passes) {
+  for (; passes; passes--) {
+    pts = pts.map((p, i) => {
+      const r = Math.min(reach, i, pts.length - 1 - i);
+      let x = 0, y = 0, sum = 0;
+      for (let k = -r; k <= r; k++) {
+        const w = 1 + Math.cos(Math.PI * k / (r + 1));
+        x += pts[i + k][0] * w; y += pts[i + k][1] * w; sum += w;
+      }
+      return [x / sum, y / sum];
+    });
+  }
+  return pts;
+}
+
+// Smooth curve through the waypoints: centripetal Catmull-Rom, then softened.
+function curve(way, reach) {
+  const raw = [], at = i => way[Math.max(0, Math.min(way.length - 1, i))];
+  for (let i = 0; i < way.length - 1; i++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    const k = (p, r) => Math.max(1, Math.sqrt(Math.hypot(r[0] - p[0], r[1] - p[1])));
+    const t1 = k(a, b), t2 = t1 + k(b, c), t3 = t2 + k(c, d);
+    for (let n = 0; n < 40; n++) {
+      const t = t1 + (t2 - t1) * n / 40;
+      const mix = (p, r, u, v) => [0, 1].map(j => (p[j] * (v - t) + r[j] * (t - u)) / (v - u));
+      const A = mix(a, b, 0, t1), B = mix(b, c, t1, t2), C = mix(c, d, t2, t3);
+      raw.push(mix(mix(A, B, 0, t2), mix(B, C, t1, t3), t1, t2));
+    }
+  }
+  raw.push(way[way.length - 1]);
+  const c = resample(soften(resample(raw).pts, reach, 3));
+  // Distance along the finished curve of the point closest to a waypoint.
+  c.near = w => {
+    let best = 0, min = Infinity;
+    c.pts.forEach((p, i) => { const d = Math.hypot(p[0] - w[0], p[1] - w[1]); if (d < min) { min = d; best = i; } });
+    return c.total * best / (c.pts.length - 1);
+  };
+  return c;
+}
+
+// Waypoints from photo a (null: the heading) to photo b (null: the dark ending).
+function route(a, b, i, W, H) {
+  const mid = W / 2, M = Math.min(W, 620);
+  if (!a) {
+    const top = [b.cx, b.y];
+    return {pts: [[mid, 0], [mid + M * .03, b.y * .1], [mid + M * .2, b.y * .36], [mid - M * .16, b.y * .64], [b.cx, b.y * .9], top, [b.cx, b.y + b.h * .5]], arrive: top};
+  }
+  const f = a.f, bottom = a.y + a.h, gap = (b ? b.y : H) - bottom;
+  const swing = Math.min(f > 0 ? W - a.x - a.w : a.x, 300) * .72;
+  const edge = f > 0 ? a.x + a.w : a.x;
+  const leave = [edge - f * 10, a.y + a.h * .6];
+  const pts = [[a.cx, a.y + a.h * .45], leave, [edge + f * swing, a.y + a.h * .78], [edge + f * swing * .8, bottom]];
+  if (!b) return {pts: [...pts, [mid + f * M * .2, bottom + gap * .36], [mid - f * M * .1, bottom + gap * .62], [mid, bottom + gap * .86], [mid, H]], leave};
+  const far = mid - f * M * .3, top = [b.cx, b.y];
+  if (i % 2) {
+    const R = Math.min(gap * .23, 76), y = bottom + gap * .34;
+    for (const [dx, dy] of [[1.5, .75], [.1, 1], [-.95, .1], [0, -.85], [.95, .1], [.1, 1.1], [-1.5, 1.1]]) pts.push([mid + f * dx * R, y + dy * R]);
+    pts.push([mid - f * M * .24, bottom + gap * .74]);
+  } else {
+    pts.push([mid + f * M * .1, bottom + gap * .26], [far, bottom + gap * .5]);
+  }
+  pts.push([far + (b.cx - far) * .6, bottom + gap * .84], top, [b.cx, b.y + b.h * .45]);
+  return {pts, leave, arrive: top};
+}
+
+function make(tag, attrs, parent) {
+  const el = document.createElementNS(SVG, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return parent.appendChild(el);
+}
+
+function buildRibbon() {
+  const host = $('path'), W = host.clientWidth, H = host.offsetHeight;
+  const width = W < 700 ? 11 : 16, twist = W < 700 ? 105 : 160;
+  const stops = [...host.querySelectorAll('.stop')].map(el => ({
+    el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight,
+    cx: el.offsetLeft + el.offsetWidth / 2, f: el.classList.contains('right') ? -1 : 1,
+  }));
+  $('thread').textContent = '';
+  const parts = [], keys = [];
+  let start = 0;
+  for (let i = 0; i <= stops.length; i++) {
+    const a = stops[i - 1] || null, b = stops[i] || null;
+    const r = route(a, b, i, W, H), c = curve(r.pts, W < 700 ? 9 : 14);
+    keys.push([a ? a.y + a.h * .45 : 0, start]);
+    if (a) keys.push([a.y + a.h * .6, start + c.near(r.leave)]);
+    if (b) { b.at = start + c.near(r.arrive); keys.push([b.y, b.at]); }
+
+    const n = c.pts.length, side = u => c.pts.map((p, k) => {
+      const q0 = c.pts[Math.max(0, k - 1)], q1 = c.pts[Math.min(n - 1, k + 1)];
+      const l = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]) || 1, s = start + c.total * k / (n - 1);
+      const o = u * width * Math.sin(s / twist + .7) * (.72 + .28 * Math.sin(s / 310));
+      return [(p[0] - (q1[1] - q0[1]) / l * o).toFixed(1), (p[1] + (q1[0] - q0[0]) / l * o).toFixed(1)].join(' ');
+    });
+    const xs = c.pts.map(p => p[0]), ys = c.pts.map(p => p[1]), pad = width + 6;
+    const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) + pad - x0, h = Math.max(...ys) + pad - y0;
+    const svg = make('svg', {viewBox: [x0, y0, w, h].join(' '), width: w, height: h}, $('thread'));
+    svg.style.left = x0 + 'px'; svg.style.top = y0 + 'px';
+    // Drawn in short pieces, so where a loop crosses itself the later strand stays hidden until its turn.
+    const L = side(-1), R = side(1), dots = [-.66, -.33, 0, .33, .66].map(side);
+    for (let from = 0; from < n - 1; from += PIECE) {
+      const to = Math.min(n, from + PIECE + 1), line = list => 'M' + list.slice(from, to).join('L');
+      const id = 'ink' + parts.length, total = c.total * (to - 1 - from) / (n - 1);
+      const mask = make('mask', {id, maskUnits: 'userSpaceOnUse', x: x0, y: y0, width: w, height: h}, svg);
+      const pen = make('path', {d: line(c.pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1))), fill: 'none', stroke: '#fff', 'stroke-width': width * 2 + 8, 'stroke-linejoin': 'round'}, mask);
+      pen.style.strokeDasharray = total + 2 + ' ' + (total + 2);
+      const g = make('g', {fill: 'none', stroke: 'currentColor', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', visibility: 'hidden'}, svg);
+      make('path', {d: line(L) + 'L' + R.slice(from, to).reverse().join('L') + 'Z', fill: 'currentColor', stroke: 'none', 'fill-opacity': .13}, g);
+      for (const d of dots) make('path', {d: line(d), 'stroke-width': 1.5, 'stroke-dasharray': '0 4.5', 'stroke-opacity': .5}, g);
+      for (const d of [L, R]) make('path', {d: line(d), 'stroke-width': 1.25, 'stroke-opacity': .9}, g);
+      parts.push({pen, g, id, start: start + c.total * from / (n - 1), total, pts: c.pts.slice(from, to), shown: 0});
+    }
+    start += c.total;
+  }
+  keys.push([H, start]);
+  const tip = make('svg', {class: 'tip', viewBox: '0 0 26 26', width: 26, height: 26}, $('thread'));
+  make('path', {d: 'M13 22C3 15 2 8 6.500 5.500 9.500 4 12.500 6 13 9c.5-3 3.500-5 6.500-3.500C24 8 23 15 13 22Z', fill: 'currentColor', stroke: '#fffdf9', 'stroke-width': 1.5}, tip);
+  tip.style.width = '26px';
+  return {host, stops, parts, keys, tip, end: start, W, H};
+}
+
+function wanted() {
+  const y = innerHeight * READ_LINE - ribbon.host.getBoundingClientRect().top;
+  const k = ribbon.keys;
+  if (y <= k[0][0]) return 0;
+  for (let i = 1; i < k.length; i++) {
+    if (y < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (y - k[i - 1][0]) / (k[i][0] - k[i - 1][0]);
+  }
+  return ribbon.end;
+}
+
+function paint(s) {
+  for (const p of ribbon.parts) {
+    const d = Math.max(0, Math.min(p.total, s - p.start));
+    if (d !== p.shown) {
+      p.shown = d;
+      p.pen.style.strokeDashoffset = p.total - d;
+      p.g.setAttribute('visibility', d > 0 ? 'visible' : 'hidden');
+      if (d < p.total) p.g.setAttribute('mask', 'url(#' + p.id + ')'); else p.g.removeAttribute('mask');
+    }
+    if (s >= p.start && s <= p.start + p.total) {
+      const [x, y] = p.pts[Math.round(d / p.total * (p.pts.length - 1))];
+      ribbon.tip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+  }
+  for (const st of ribbon.stops) if (s >= st.at - 12) st.el.classList.add('in');
+}
+
+function startRibbon() {
+  let drawn = 0, busy = false, last = 0;
+  const frame = now => {
+    const goal = Math.max(drawn, wanted());
+    const dt = Math.min(50, now - last); last = now;
+    drawn += (goal - drawn) * (1 - Math.exp(-dt / 130));
+    if (goal - drawn < .5) drawn = goal;
+    paint(drawn);
+    busy = drawn < goal;
+    if (busy) requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(frame); } };
+  const rebuild = () => {
+    const ratio = ribbon ? drawn / ribbon.end : 0;
+    ribbon = buildRibbon();
+    drawn = calm ? ribbon.end : ratio * ribbon.end;
+    paint(drawn);
+    if (!calm) wake();
+  };
+  rebuild();
+  new ResizeObserver(() => {
+    if (ribbon.host.clientWidth !== ribbon.W || ribbon.host.offsetHeight !== ribbon.H) rebuild();
+  }).observe($('path'));
+  if (!calm) addEventListener('scroll', wake, {passive: true});
+}
+
 function showInside() {
   $('cover').hidden = true;
   $('inside').hidden = false;
@@ -297,16 +475,10 @@ function showInside() {
     seen.unobserve(e.target);
   }), {rootMargin: '0px 0px -12% 0px'});
   document.querySelectorAll('#inside .rv').forEach(el => seen.observe(el));
+  startRibbon();
   if (calm) return;
   for (let i = 0; i < 80; i++) drop(false);
-  setInterval(() => { if (!document.hidden) drop(true); }, 1500);
-  // The dinner photo grows from a framed print to full screen while its section is pinned.
-  const grow = () => {
-    const r = $('night').getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.4));
-    $('zoom').style.setProperty('--z', .74 + .26 * p);
-  };
-  addEventListener('scroll', () => requestAnimationFrame(grow), {passive: true});
+  setInterval(() => { if (!document.hidden) drop(true); }, 2600);
 }
 
 let opened = false;
