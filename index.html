@@ -3,152 +3,323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#f3eee3">
 <meta property="og:title" content="Gửi Meo yêu 💌">
 <meta property="og:description" content="Có một tấm thiệp đang đợi Meo mở nè">
 <title>Gửi Meo yêu 💌</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Mali:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Playfair+Display:wght@500;700&family=WindSong:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#0b0b0c;--ink:#f4f1ea;--soft:#aaa59c;--coral:#ff7a6b;--butter:#ffd166;--mint:#8fd3b6;--sky:#8ec5ff;--pink:#ffb3c7}
+:root{
+  --linen:#f3eee3; --paper:#fffdf9; --ink:#1c1a18; --soft:#756c60; --line:#d9d0c0;
+  --blush:#eec3bf; --rose:#b8505a; --tape:#d9bf97; --night:#0c0b0b;
+  --script:WindSong,'Imperial Script',cursive;
+  --display:'Playfair Display',Georgia,serif;
+  --text:'Cormorant Garamond',Georgia,serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:Mali,cursive;min-height:100vh;overflow-x:hidden}
-.smoke{position:fixed;inset:-4%;background:url(khoi.svg) center/cover;opacity:.55;z-index:-1;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(14px,-18px) scale(1.04)}}
-.pup{position:absolute;width:var(--w,92px);rotate:var(--r,0deg);pointer-events:none;filter:drop-shadow(0 4px 12px #000a);z-index:2}
-.cardwrap{position:relative;padding:64px 0 56px}
-.p1{top:0;left:-10px;--r:-14deg}.p2{top:4px;right:-10px;--r:12deg}
-.p3{bottom:0;left:4px;--r:9deg}.p4{bottom:-4px;right:0;--r:-10deg}
-.p5{top:36%;left:-70px;--r:16deg}.p6{top:64%;right:-70px;--r:-16deg}
-@media (max-width:780px){.p5,.p6{display:none}}
-.cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:28px}
-.eyebrow{font:500 14px 'Cormorant Garamond',serif;letter-spacing:.4em;text-transform:uppercase;color:var(--soft)}
-h1{font:600 clamp(44px,11vw,84px)/1 'Cormorant Garamond',serif}
-h1 em{display:block;font:700 1.05em/1.3 'Dancing Script',cursive}
-.dots{display:flex;gap:10px;justify-content:center}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--coral)}
-.dots i:nth-child(2){background:var(--butter)}.dots i:nth-child(3){background:var(--mint)}.dots i:nth-child(4){background:var(--sky)}
-.envelope{position:relative;width:min(300px,82vw);aspect-ratio:3/2;border:1.5px solid var(--ink);background:#121214;box-shadow:10px 10px 0 var(--ink);cursor:pointer;animation:float 3.5s ease-in-out infinite}
-.envelope svg{position:absolute;inset:0;width:100%;height:100%}
-.seal{position:absolute;left:50%;top:56%;translate:-50% -50%;width:62px;height:62px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:28px;transition:scale .3s}
-.envelope:hover .seal{scale:1.12}
-button.open{font:500 16px Mali,cursive;background:var(--ink);color:var(--paper);border:0;font-weight:500;border-radius:99px;padding:14px 34px;cursor:pointer;transition:background .3s,color .3s}
-button.open:hover{background:var(--coral);color:var(--ink)}
-@keyframes float{50%{translate:0 -10px}}
-main{max-width:640px;margin:0 auto;padding:48px 18px 80px}
-.card{position:relative;background:linear-gradient(#0e0e10e6,#0e0e10e6),url(khoi.svg) center/cover,#0e0e10;border:1.5px solid var(--ink);border-radius:4px;box-shadow:12px 12px 0 var(--ink);padding:clamp(26px,7vw,52px);padding-bottom:96px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(-2deg)}}
-.stripe{height:6px;margin-bottom:26px;background:linear-gradient(90deg,var(--coral) 25%,var(--butter) 0 50%,var(--mint) 0 75%,var(--sky) 0)}
-h2{font:700 clamp(34px,8vw,48px)/1.3 'Dancing Script',cursive;margin-bottom:18px}
-.card p{font-size:clamp(16px,4.2vw,18px);line-height:2;margin-bottom:18px}
-.card .bye{font:700 clamp(28px,7vw,36px)/1.5 'Dancing Script',cursive;text-align:right;margin:30px 0 0}
-.gap{height:110vh;display:flex;align-items:flex-start;justify-content:center;padding-top:40px;font-size:24px;opacity:.35}
-.ps{margin-top:0;background:var(--ink);color:var(--paper);border-radius:4px;padding:26px;font:italic 500 clamp(21px,5.5vw,26px)/1.6 'Cormorant Garamond',serif;box-shadow:10px 10px 0 var(--butter);opacity:0;visibility:hidden;transform:translateY(30px);transition:1s}
-.ps.show{opacity:1;visibility:visible;transform:none}
-.confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:9}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){.envelope,.card{animation:none}}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--grain),var(--linen);color:var(--ink);font:italic 500 20px/1.7 var(--text);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+.label{font:600 13px/1.6 var(--text);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.script{font:500 clamp(40px,11vw,64px)/1.5 var(--script)}
+.pup{position:absolute;width:var(--w,84px);rotate:var(--r,0deg);pointer-events:none;z-index:5;filter:drop-shadow(0 5px 8px #0004);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
 
-/* motion inside the letter */
-.pup{animation:bob 3s ease-in-out infinite}
-.p2,.p4,.p6{animation-delay:-1.5s}
-@keyframes bob{50%{translate:0 -9px;scale:1.05}}
-.card>*{opacity:0;translate:0 28px;filter:blur(6px);transition:opacity .9s,translate .9s,filter .9s}
-.card>.in{opacity:1;translate:0 0;filter:none}
-.stripe{background-size:200% 100%;background-image:linear-gradient(90deg,var(--coral),var(--butter),var(--mint),var(--sky),var(--coral));animation:flow 4s linear infinite}
-@keyframes flow{to{background-position:-200% 0}}
-h2{animation:glow 3s ease-in-out infinite}
-@keyframes glow{50%{text-shadow:0 0 18px var(--pink)}}
-.card .bye{animation:beat 2s ease-in-out infinite;transform-origin:right}
-@keyframes beat{15%,45%{scale:1.05}30%{scale:1}}
-.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:3;animation:up linear forwards}
-@keyframes up{10%{opacity:.9}to{transform:translate(var(--dx),-110vh) rotate(25deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){.pup,.stripe,h2,.card .bye,.smoke{animation:none}.card>*{opacity:1;translate:none;filter:none}.heart,.confetti{display:none}}
+/* ---------- cover ---------- */
+.cover{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 24px 40px;overflow:clip;transition:opacity .6s}
+.cover.gone{opacity:0}
+.cover h1{font:700 clamp(38px,10.6vw,78px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin-top:8px}
+.cover h1 span{display:block;font:500 1.35em/1.45 var(--script);text-transform:none;letter-spacing:0;margin-top:-4px}
+.tag{position:absolute;top:22px;right:-8px;rotate:7deg;background:#e9dfcb;padding:7px 24px 7px 18px;font:500 15px/1.4 var(--display);letter-spacing:.08em;clip-path:polygon(3% 8%,18% 0,40% 6%,63% 0,100% 5%,100% 96%,70% 100%,46% 94%,20% 100%,0 92%,2% 50%)}
+.side{position:absolute;left:14px;top:33%;translate:0 -50%;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.2em}
+.doodle{position:absolute;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.scene{position:relative;width:min(310px,74vw);margin:84px 0 34px}
+.env{position:relative;display:block;width:100%;aspect-ratio:3/2;border:0;background:none;color:inherit;font:inherit;cursor:pointer;filter:drop-shadow(0 16px 18px #5b4a3340);animation:float 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes float{50%{translate:0 -8px}}
+.env>span{position:absolute;display:block}
+.back{inset:0;background:url(smoke.svg) center/130%,var(--night)}
+.sheet{left:5%;right:5%;top:6%;height:88%;background:var(--grain),var(--paper);display:grid!important;place-items:center;font:500 34px/1.5 var(--script);transition:transform .9s .85s var(--ease)}
+.pocket{inset:0;background:linear-gradient(160deg,#fffdf8,#efe6d6);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.folds{inset:0;background:linear-gradient(to top right,#0000 49.7%,#cdbfa8 50%,#0000 50.3%) left bottom/50% 100% no-repeat,linear-gradient(to top left,#0000 49.7%,#cdbfa8 50%,#0000 50.3%) right bottom/50% 100% no-repeat;opacity:.55;clip-path:polygon(0 100%,50% 52%,100% 100%)}
+.flap{left:0;right:0;top:0;height:60%;background:linear-gradient(#f7efe1,#fffdf8);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3}
+.seal{left:50%;top:58%;width:64px;height:64px;margin:-32px;border-radius:47% 53% 50% 50%/52% 48% 54% 46%;background:radial-gradient(circle at 35% 30%,#d06d75,var(--rose) 55%,#8f3842);box-shadow:inset 0 0 0 5px #0000001a,0 3px 6px #0004;color:#fff3ee;font:500 30px/64px var(--script);z-index:4;transition:transform .35s,opacity .35s}
+.env:hover .seal{transform:scale(1.08)}
+.opening .env{animation:none}
+.opening .seal{transform:scale(1.7);opacity:0}
+.opening .flap{animation:flap .8s .2s ease-in-out forwards}
+@keyframes flap{
+  49%{background:linear-gradient(#f7efe1,#fffdf8);z-index:3}
+  50%{background:url(smoke.svg) center/130%,var(--night);z-index:-1}
+  to{transform:perspective(700px) rotateX(180deg);background:url(smoke.svg) center/130%,var(--night);z-index:-1}
+}
+.opening .sheet{transform:translateY(-58%)}
+.btn{font:600 17px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:17px 34px;cursor:pointer;transition:background .3s,transform .2s}
+.btn:hover{background:var(--rose)}.btn:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:5px}
+
+/* ---------- reveal on scroll ---------- */
+.rv{opacity:0;transform:var(--from,translateY(46px));transition:opacity .9s var(--d,0s),transform 1.1s var(--d,0s) var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- letter ---------- */
+.letter{position:relative;max-width:640px;margin:0 auto;padding:76px 18px 40px}
+.card{position:relative;background:var(--grain),var(--paper);padding:clamp(48px,11vw,84px) clamp(24px,8vw,72px) clamp(72px,14vw,96px);text-align:center;box-shadow:0 1px 0 #fff inset,0 2px 3px #5b4a3322,0 24px 44px -12px #5b4a3347}
+.card::before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}
+.card h2{font:500 clamp(42px,12vw,58px)/1.45 var(--script);margin:2px 0 14px;text-shadow:0 1px 0 #fff}
+.card p{letter-spacing:.015em;margin-bottom:22px;text-wrap:pretty}
+.card .bye{font:500 clamp(32px,8.6vw,48px)/1.6 var(--script);letter-spacing:0;margin:34px 0 0}
+.bye b{display:inline-block;margin-left:.2em;font:400 .72em/1.4 sans-serif;white-space:nowrap;animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{15%,45%{transform:scale(1.14)}30%{transform:scale(1)}}
+.rule{width:1px;height:56px;background:var(--ink);margin:0 auto 18px;transform-origin:top}
+.rule.rv{--from:scaleY(0)}
+
+/* ---------- moments ---------- */
+.intro{text-align:center;padding:90px 24px 30px}
+.intro h2{font:700 clamp(32px,8.6vw,58px)/1.25 var(--display);margin-top:10px;text-wrap:balance}
+.moment{position:relative;max-width:960px;margin:0 auto;padding:64px 22px}
+figcaption{position:relative}
+figcaption .script{display:block;font-size:clamp(33px,8.8vw,52px);line-height:1.4;text-wrap:balance}
+.polaroid .script{font-size:clamp(25px,6.9vw,42px)}
+.m7 .script,.m5 .script{font-size:clamp(28px,7.6vw,48px)}
+.polaroid{position:relative;background:var(--grain),var(--paper);padding:14px 14px 10px;box-shadow:0 2px 4px #5b4a3326,0 20px 36px -10px #5b4a3352}
+.polaroid>img:not(.pup){width:100%}
+.polaroid figcaption{text-align:center;padding:8px 4px 4px}
+.tape::before,.tape::after{content:"";position:absolute;width:108px;height:32px;background:repeating-linear-gradient(90deg,#ffffff1f 0 3px,#0000 3px 7px),var(--tape);opacity:.82;clip-path:polygon(0 0,3% 14%,0 28%,3% 42%,0 57%,3% 71%,0 85%,3% 100%,100% 100%,97% 85%,100% 71%,97% 57%,100% 42%,97% 28%,100% 14%,97% 0);z-index:2}
+.tape::before{top:-12px;right:-30px;rotate:36deg}
+.tape::after{bottom:-8px;left:-32px;rotate:32deg}
+.tape.one::before{right:auto;left:calc(50% - 54px);top:-17px;rotate:-3deg}.tape.one::after{content:none}
+.m1 .polaroid{max-width:720px;margin:0 auto;rotate:-1.6deg}
+.stamp{position:absolute;right:-6px;bottom:52px;width:104px;color:var(--ink);z-index:3;mix-blend-mode:multiply}
+.stamp.rv{--from:scale(2.2) rotate(30deg);transition:opacity .25s .7s,transform .45s .7s cubic-bezier(.3,1.5,.6,1)}
+.stamp text{font:600 11.5px var(--text);letter-spacing:.13em;fill:currentColor}
+
+.night{position:relative;height:170vh;height:170svh;background:var(--night);color:#fbf5ea;margin:64px 0}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:100%;place-items:center}
+.pin::before{content:"";position:absolute;inset:-4%;background:url(smoke.svg) center/cover;opacity:.5}
+.pin img{position:relative;width:min(100%,640px);height:100%;object-fit:cover;object-position:50% 42%;transform:scale(var(--z,.74));filter:brightness(1.25);will-change:transform}
+.pin figcaption{position:absolute;inset:auto 0 0;padding:120px 24px 38px;text-align:center;background:linear-gradient(#0000,#0c0b0be0 62%)}
+.night .label{color:#dccfb9}
+
+.m3{display:grid;gap:26px;justify-items:center;text-align:center}
+.arch{position:relative;width:min(80vw,400px);padding:12px;border:1px solid var(--ink);border-radius:999px 999px 0 0}
+.arch img{width:100%;border-radius:999px 999px 0 0}
+
+.m4{height:auto;display:grid;justify-items:center}
+.m4 .polaroid{width:min(76vw,380px)}
+.m4 .a{rotate:-3deg;justify-self:start}
+.m4 .b{rotate:4deg;justify-self:end;width:min(62vw,310px);margin-top:14px;z-index:2}
+
+.m5{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:end;max-width:760px}
+.m5 .label{writing-mode:vertical-rl;rotate:180deg;font-size:12px}
+.m5 .frame{overflow:hidden;box-shadow:0 20px 36px -10px #5b4a3352}
+.m5 .frame img{width:100%;transform:scale(1.18);transition:transform 2.4s var(--ease)}
+.m5 .in .frame img,.m5 .frame.in img{transform:none}
+.m5 figcaption{grid-column:2;text-align:right}
+
+.m6 .polaroid{width:min(74vw,360px);margin:40px auto 0;rotate:3deg}
+.m6 .pup{top:-84px;left:14px;--w:92px;z-index:-1}
+.m6{isolation:isolate}
+
+.m7{max-width:640px;text-align:center}
+.view{position:relative;overflow:hidden}
+.view img{width:100%}
+.view i{position:absolute;width:34px;height:34px;border:solid #fff;border-width:2px 0 0 2px;top:18px;left:18px}
+.view i:nth-of-type(2){rotate:90deg;left:auto;right:18px}
+.view i:nth-of-type(3){rotate:180deg;top:auto;bottom:18px;left:auto;right:18px}
+.view i:nth-of-type(4){rotate:270deg;top:auto;bottom:18px}
+.view .rec{position:absolute;top:24px;left:64px;color:#fff;font:600 14px/1.4 var(--text);letter-spacing:.16em;text-shadow:0 0 6px #000,0 0 2px #000}
+.rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4b4b;margin-right:8px;animation:blink 1.2s steps(2,jump-none) infinite}
+@keyframes blink{to{opacity:0}}
+.view::after{content:"";position:absolute;inset:0;background:#fff;opacity:0}
+.view.in::after{animation:flash .8s .5s ease-out}
+@keyframes flash{12%{opacity:.95}to{opacity:0}}
+
+/* ---------- secret ending ---------- */
+.end{position:relative;min-height:100vh;min-height:100svh;margin-top:80px;background:var(--night);color:#fbf5ea;display:grid;place-items:center;text-align:center;padding:110px 28px;overflow:clip}
+.smoke{position:absolute;inset:-4%;background:url(smoke.svg) center/cover;opacity:.6;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(12px,-18px) scale(1.05)}}
+.ps{position:relative;max-width:560px;font-size:clamp(25px,6.6vw,36px);line-height:1.55;visibility:hidden}
+.ps.in{visibility:visible}
+.pups{position:relative;display:flex;justify-content:center;gap:6px;margin-top:38px}
+.pups .pup{position:static}
+
+.bit{position:fixed;pointer-events:none;z-index:9;top:-24px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx,0),112vh) rotate(620deg)}}
+
+@media (min-width:760px){
+  body{font-size:22px}
+  .side{left:34px;font-size:12px}
+  .tag{top:40px;right:-6px;font-size:20px;padding:10px 40px 10px 28px}
+  .stamp{width:150px;right:-44px;bottom:70px}
+  .m3{grid-template-columns:1fr 1fr;align-items:center;text-align:left;padding-block:110px}
+  .m4{grid-template-columns:1.15fr 1fr;align-items:start;padding-block:90px}
+  .m4 .polaroid{width:100%}
+  .m4 .b{width:92%;margin-top:150px;margin-left:-50px}
+  .m6 .polaroid{width:400px}
+}
+@media (min-width:1000px){
+  .pin img{width:auto;max-width:none;object-fit:contain}
+  .pin figcaption{inset:auto auto 12vh 5vw;width:24vw;padding:0;text-align:left;background:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .night{height:auto}.pin img{transform:none}
+}
 </style>
 </head>
 <body>
-<div class="smoke" aria-hidden="true"></div>
 
 <section class="cover" id="cover">
-  <p class="eyebrow">Một tấm thiệp nhỏ</p>
-  <h1>Happy Birthday<em>Meo yêu</em></h1>
-  <div class="dots"><i></i><i></i><i></i><i></i></div>
-  <div class="envelope" id="envelope" aria-hidden="true">
-    <svg viewBox="0 0 300 200" preserveAspectRatio="none" fill="none" stroke="#f4f1ea" stroke-width="1.5"><path d="M0 0L150 112L300 0M0 200L112 86M300 200L188 86"/></svg>
-    <span class="seal">🎂</span>
-    <img class="pup" src="cun.webp" alt="" style="--w:96px;--r:-16deg;left:-48px;top:-58px">
-    <img class="pup" src="cun.webp" alt="" style="--w:96px;--r:16deg;right:-48px;bottom:-44px">
+  <svg class="doodle" style="left:20px;top:26px" width="64" height="52" viewBox="0 0 64 52" aria-hidden="true"><path d="M20 44C6 34 4 24 11 20c5-3 9 1 10 6 2-5 7-8 11-4 6 6-2 15-12 22ZM46 8l2 6 6 1-5 4 1 6-5-3-5 3 1-6-4-4 6-1Z"/></svg>
+  <p class="tag" aria-hidden="true">BIRTHDAY</p>
+  <p class="label side" aria-hidden="true">made with love, just for you</p>
+  <p class="label">Một tấm thiệp nhỏ dành cho</p>
+  <h1>Happy Birthday<span>Meo yêu</span></h1>
+  <div class="scene">
+    <button class="env" id="env" type="button" aria-label="Mở thiệp">
+      <span class="back"></span><span class="sheet">Meo yêu</span><span class="pocket"></span><span class="folds"></span><span class="flap"></span><span class="seal"><svg viewBox="0 0 64 64" fill="#fff3ee" aria-hidden="true"><path d="M32 47C15 35 14 23 21 19c5-3 10 0 11 6 1-6 6-9 11-6 7 4 6 16-11 28Z"/></svg></span>
+    </button>
+    <img class="pup" src="puppy.webp" width="219" height="320" alt="" style="--r:-12deg;left:-40px;bottom:-22px">
+    <img class="pup" src="puppy.webp" width="219" height="320" alt="" style="--r:12deg;right:-38px;bottom:-26px;animation-delay:-1.6s">
   </div>
-  <button class="open" id="open" type="button">Mở thiệp</button>
+  <button class="btn" id="open" type="button">Mở thiệp</button>
 </section>
 
-<main id="letter" hidden>
-  <div class="cardwrap">
-  <img class="pup p1" src="cun.webp" alt=""><img class="pup p2" src="cun.webp" alt=""><img class="pup p3" src="cun.webp" alt=""><img class="pup p4" src="cun.webp" alt=""><img class="pup p5" src="cun.webp" alt=""><img class="pup p6" src="cun.webp" alt="">
-  <article class="card">
-    <div class="stripe"></div>
-    <h2>Meo yêu ớiiiiiii,</h2>
-    <p>bon đẹp chai của meo đaiii. Bon biết bây giờ đã trễ và có lẽ meo cũng ngủ rùi nhưng mà meo biết hơm tình iu của bon noá lì như trâu í nên là nay bon chúc em coá một ngày lễ và sinh nhật thật là zui zẻ mãi cư tê đáng iu piu piu và vẫn luôn cười tươi như như coan boà cười nhén.</p>
-    <p>Bon mong 🐯🧻 của bon mao ăn chóng lớn xinh đẹp như bông 🌸, luôn là ngoan xinh iu của bon và ba má, mong bon với em vẫn luôn bên nhao cho dù phía trước còn nhìu 🌊💨, gian nan không nản, tình cảm vẫn lồng thém như ngày đầu🥰,</p>
-    <p>Chúc cho "vương triều mimi" ngày càng lớn mạnh🔥🔥🔥, cùng nhau phát triển, có được công việc ngon, chúng mình có thật là nhiều tiền và vẫn nuôn bên nhao, vẫn ơm bon sau xe đèo nhau đi thêm nhiều nơi nữa nhén🥰.</p>
-    <p class="bye" id="bye">Lớp du chu cà moah <span style="white-space:nowrap">😘😘😘</span></p>
-  </article>
-  </div>
-  <div class="gap" aria-hidden="true">﹀</div>
-  <p class="ps" id="ps">*mốt anh có khởi nghĩa đả đảo chính quyền thì đừn coá cản anh lại nhén coan 🐯🧻</p>
+<main id="inside" hidden>
+  <section class="letter">
+    <article class="card" id="card" tabindex="-1">
+      <div class="rule rv"></div>
+      <h2 class="rv">Meo yêu ớiiiiiii,</h2>
+      <p class="rv">bon đẹp chai của meo đaiii. Bon biết bây giờ đã trễ và có lẽ meo cũng ngủ rùi nhưng mà meo biết hơm tình iu của bon noá lì như trâu í nên là nay bon chúc em coá một ngày lễ và sinh nhật thật là zui zẻ mãi cư tê đáng iu piu piu và vẫn luôn cười tươi như như coan boà cười nhén.</p>
+      <p class="rv">Bon mong 🐯🧻 của bon mao ăn chóng lớn xinh đẹp như bông 🌸, luôn là ngoan xinh iu của bon và ba má, mong bon với em vẫn luôn bên nhao cho dù phía trước còn nhìu 🌊💨, gian nan không nản, tình cảm vẫn lồng thém như ngày đầu🥰,</p>
+      <p class="rv">Chúc cho "vương triều mimi" ngày càng lớn mạnh🔥🔥🔥, cùng nhau phát triển, có được công việc ngon, chúng mình có thật là nhiều tiền và vẫn nuôn bên nhao, vẫn ơm bon sau xe đèo nhau đi thêm nhiều nơi nữa nhén🥰.</p>
+      <p class="bye rv">Lớp du chu cà moah <b>😘😘😘</b></p>
+    </article>
+    <img class="pup" src="puppy.webp" width="219" height="320" alt="" style="--r:-10deg;left:6px;bottom:4px">
+    <img class="pup" src="puppy.webp" width="219" height="320" alt="" style="--r:10deg;right:4px;top:18px;animation-delay:-1.6s">
+  </section>
+
+  <header class="intro">
+    <p class="label rv">Lướt xuống nhén</p>
+    <h2 class="rv">Những khoảnh khắc của chúng mình</h2>
+  </header>
+
+  <section class="moment m1">
+    <figure class="polaroid tape rv">
+      <img src="photos/couple.webp" width="1300" height="930" alt="Hai đứa mình chụp ảnh chung, cầm hoa hồng trắng và chú ngỗng bông">
+      <figcaption><span class="script">Hai đứa mình</span></figcaption>
+      <svg class="stamp rv" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="57" stroke-width="2"/><circle cx="60" cy="60" r="36"/></g><text><textPath href="#ring" textLength="262">HAPPY BIRTHDAY ♥ MEO YÊU ♥</textPath></text><path d="M60 76C44 65 42 53 49 49c5-3 10 1 11 6 1-5 6-9 11-6 7 4 5 16-11 27Z" fill="currentColor"/></svg>
+    </figure>
+  </section>
+
+  <section class="night" id="night">
+    <figure class="pin">
+      <img id="zoom" src="photos/bouquet.webp" width="757" height="1300" alt="Em ôm bó hoa trong buổi tối ấm đèn">
+      <figcaption><span class="label">Một buổi tối</span><span class="script">Em và bó hoa hôm ấy</span></figcaption>
+    </figure>
+  </section>
+
+  <figure class="moment m3">
+    <div class="arch rv"><img src="photos/ao-dai.webp" width="832" height="1248" loading="lazy" alt="Hai đứa mặc áo dài trắng và hồng, em cầm quạt hoa đào"></div>
+    <figcaption class="rv" style="--d:.2s"><span class="label">Áo dài trắng, áo dài hồng</span><span class="script">Đứng cạnh nhau là đẹp</span></figcaption>
+  </figure>
+
+  <section class="moment m4">
+    <figure class="polaroid tape one a rv" style="--from:translate(-60px,40px) rotate(-10deg)">
+      <img src="photos/ramen.webp" width="975" height="1300" loading="lazy" alt="Em cầm đũa cười bên hai tô ramen">
+      <figcaption><span class="script">Đi ăn với em là zui</span></figcaption>
+    </figure>
+    <figure class="polaroid tape one b rv" style="--from:translate(60px,40px) rotate(12deg)">
+      <img src="photos/cheers.webp" width="975" height="1300" loading="lazy" alt="Ly nước chấm che ngay mặt em đang giơ hai ngón tay">
+      <figcaption><span class="script">Cụng ly nè</span></figcaption>
+    </figure>
+  </section>
+
+  <figure class="moment m5">
+    <span class="label">Ngồi đối diện em</span>
+    <div class="frame rv"><img src="photos/dinner.webp" width="816" height="1200" loading="lazy" alt="Em mặc áo đen, cúi nhìn điện thoại bên bàn ăn tối"></div>
+    <figcaption class="rv"><span class="script">Nhìn hoài hơm chán</span></figcaption>
+  </figure>
+
+  <section class="moment m6">
+    <figure class="polaroid rv">
+      <img class="pup" src="puppy.webp" width="219" height="320" alt="">
+      <img src="photos/selfie.webp" width="731" height="1300" loading="lazy" alt="Hai đứa selfie, cười tươi và giơ hai ngón tay">
+      <figcaption><span class="script">Cười tươi như coan boà</span></figcaption>
+    </figure>
+  </section>
+
+  <figure class="moment m7">
+    <div class="view rv"><img src="photos/camera.webp" width="975" height="1300" loading="lazy" alt="Em đưa máy ảnh lên chụp dưới tán cây hoa giấy"><i></i><i></i><i></i><i></i><span class="rec" aria-hidden="true">REC</span></div>
+    <figcaption class="rv" style="--d:.2s;padding-top:18px"><span class="script">Tới lượt em chụp bon nè</span></figcaption>
+  </figure>
+
+  <section class="end">
+    <div class="smoke" aria-hidden="true"></div>
+    <div>
+      <p class="ps rv">*mốt anh có khởi nghĩa đả đảo chính quyền thì đừn coá cản anh lại nhén coan 🐯🧻</p>
+      <div class="pups" aria-hidden="true"><img class="pup" src="puppy.webp" width="219" height="320" alt="" style="--r:-9deg"><img class="pup" src="puppy.webp" width="219" height="320" alt="" style="--r:9deg;animation-delay:-1.6s"></div>
+    </div>
+  </section>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
-function confetti(){
-  const colors = ['#ff7a6b','#ffd166','#8fd3b6','#8ec5ff','#ffb3c7','#ffffff'];
-  for (let i = 0; i < 90; i++) {
-    const c = document.createElement('i');
-    const s = 6 + Math.random() * 8;
-    c.className = 'confetti';
-    c.style.cssText = 'left:' + Math.random()*100 + 'vw;width:' + s + 'px;height:' + s*(Math.random()>.5?1:.45) + 'px;background:' + colors[i%6] + ';animation-duration:' + (2.5+Math.random()*2.5) + 's;animation-delay:' + Math.random() + 's';
-    c.addEventListener('animationend', () => c.remove());
-    document.body.appendChild(c);
-  }
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS = ['#b8505a', '#eec3bf', '#d9bf97', '#1c1a18', '#a9b8a0', '#fffdf9'];
+const OPENING_MS = 2100;
+
+function drop(petal) {
+  const b = document.createElement('i');
+  const s = 7 + Math.random() * 7;
+  b.className = 'bit';
+  b.style.cssText = 'left:' + Math.random() * 100 + 'vw;width:' + s + 'px;height:' + s * (petal ? 1.3 : .6) + 'px;background:' + (petal ? COLORS[1] : COLORS[Math.floor(Math.random() * COLORS.length)]) + ';border-radius:' + (petal ? '80% 0 70% 30%' : '1px') + ';--dx:' + (Math.random() * 120 - 60) + 'px;animation-duration:' + (petal ? 9 + Math.random() * 5 : 2.6 + Math.random() * 2.4) + 's;animation-delay:' + (petal ? 0 : Math.random()) + 's';
+  b.addEventListener('animationend', () => b.remove());
+  document.body.appendChild(b);
 }
-function heart(){
-  const h = document.createElement('span');
-  h.className = 'heart';
-  h.textContent = ['🤍','💗','✨','🌸'][Math.floor(Math.random()*4)];
-  h.style.cssText = 'left:' + Math.random()*95 + 'vw;font-size:' + (12+Math.random()*16) + 'px;--dx:' + (Math.random()*80-40) + 'px;animation-duration:' + (5+Math.random()*4) + 's';
-  h.addEventListener('animationend', () => h.remove());
-  document.body.appendChild(h);
-}
-function openCard(){
+
+function showInside() {
   $('cover').hidden = true;
-  $('letter').hidden = false;
+  $('inside').hidden = false;
   scrollTo(0, 0);
-  confetti();
-  // The P.S. appears only after the reader has seen the sign-off and scrolled further down.
-  const reveal = () => {
-    if (scrollY > 0 && $('ps').getBoundingClientRect().top < innerHeight * .9) {
-      $('ps').classList.add('show');
-      removeEventListener('scroll', reveal);
-    }
-  };
-  addEventListener('scroll', reveal, {passive: true});
-  // Each line of the letter fades in as it scrolls into view, one after another.
-  let queued = 0;
+  $('card').focus({preventScroll: true});
   const seen = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
+    e.target.classList.add('in');
     seen.unobserve(e.target);
-    setTimeout(() => { e.target.classList.add('in'); queued--; }, 250 * queued++);
-  }));
-  document.querySelectorAll('.card > *').forEach(el => seen.observe(el));
-  setInterval(heart, 700);
+  }), {rootMargin: '0px 0px -12% 0px'});
+  document.querySelectorAll('#inside .rv').forEach(el => seen.observe(el));
+  if (calm) return;
+  for (let i = 0; i < 80; i++) drop(false);
+  setInterval(() => { if (!document.hidden) drop(true); }, 1500);
+  // The dinner photo grows from a framed print to full screen while its section is pinned.
+  const grow = () => {
+    const r = $('night').getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) * 1.4));
+    $('zoom').style.setProperty('--z', .74 + .26 * p);
+  };
+  addEventListener('scroll', () => requestAnimationFrame(grow), {passive: true});
 }
-// Fetch the letter fonts while the cover is showing, so the letter opens without a font swap.
-for (const f of ['700 40px "Dancing Script"','400 18px Mali']) document.fonts.load(f, 'Meo yêu ớ');
+
+let opened = false;
+function openCard() {
+  if (opened) return;
+  opened = true;
+  if (calm) return showInside();
+  $('cover').classList.add('opening');
+  setTimeout(() => $('cover').classList.add('gone'), OPENING_MS - 600);
+  setTimeout(showInside, OPENING_MS);
+}
 $('open').addEventListener('click', openCard);
-$('envelope').addEventListener('click', openCard);
+$('env').addEventListener('click', openCard);
 </script>
 </body>
 </html>
