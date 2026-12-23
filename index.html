@@ -12,14 +12,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Mali:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#faf8f4;--ink:#161616;--soft:#6b6863;--coral:#ff7a6b;--butter:#ffd166;--mint:#8fd3b6;--sky:#8ec5ff;--pink:#ffb3c7}
+:root{--paper:#0b0b0c;--ink:#f4f1ea;--soft:#aaa59c;--coral:#ff7a6b;--butter:#ffd166;--mint:#8fd3b6;--sky:#8ec5ff;--pink:#ffb3c7}
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:Mali,cursive;min-height:100vh;overflow-x:hidden}
-.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1}
-.b1{width:320px;height:320px;background:var(--pink);top:-90px;left:-90px}
-.b2{width:300px;height:300px;background:var(--sky);bottom:-90px;right:-80px}
-.b3{width:200px;height:200px;background:var(--butter);top:40%;right:-60px}
+.smoke{position:fixed;inset:-4%;background:url(khoi.svg) center/cover;opacity:.55;z-index:-1;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(14px,-18px) scale(1.04)}}
+.pup{position:absolute;width:var(--w,92px);rotate:var(--r,0deg);pointer-events:none;filter:drop-shadow(0 4px 12px #000a);z-index:2}
+.cardwrap{position:relative;padding:64px 0 56px}
+.p1{top:0;left:-10px;--r:-14deg}.p2{top:4px;right:-10px;--r:12deg}
+.p3{bottom:0;left:4px;--r:9deg}.p4{bottom:-4px;right:0;--r:-10deg}
+.p5{top:36%;left:-70px;--r:16deg}.p6{top:64%;right:-70px;--r:-16deg}
+@media (max-width:780px){.p5,.p6{display:none}}
 .cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:28px}
 .eyebrow{font:500 14px 'Cormorant Garamond',serif;letter-spacing:.4em;text-transform:uppercase;color:var(--soft)}
 h1{font:600 clamp(44px,11vw,84px)/1 'Cormorant Garamond',serif}
@@ -27,15 +31,15 @@ h1 em{display:block;font:700 1.05em/1.3 'Dancing Script',cursive}
 .dots{display:flex;gap:10px;justify-content:center}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--coral)}
 .dots i:nth-child(2){background:var(--butter)}.dots i:nth-child(3){background:var(--mint)}.dots i:nth-child(4){background:var(--sky)}
-.envelope{position:relative;width:min(300px,82vw);aspect-ratio:3/2;border:1.5px solid var(--ink);background:#fff;box-shadow:10px 10px 0 var(--ink);cursor:pointer;animation:float 3.5s ease-in-out infinite}
+.envelope{position:relative;width:min(300px,82vw);aspect-ratio:3/2;border:1.5px solid var(--ink);background:#121214;box-shadow:10px 10px 0 var(--ink);cursor:pointer;animation:float 3.5s ease-in-out infinite}
 .envelope svg{position:absolute;inset:0;width:100%;height:100%}
 .seal{position:absolute;left:50%;top:56%;translate:-50% -50%;width:62px;height:62px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink);display:grid;place-items:center;font-size:28px;transition:scale .3s}
 .envelope:hover .seal{scale:1.12}
-button.open{font:500 16px Mali,cursive;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:14px 34px;cursor:pointer;transition:background .3s,color .3s}
+button.open{font:500 16px Mali,cursive;background:var(--ink);color:var(--paper);border:0;font-weight:500;border-radius:99px;padding:14px 34px;cursor:pointer;transition:background .3s,color .3s}
 button.open:hover{background:var(--coral);color:var(--ink)}
 @keyframes float{50%{translate:0 -10px}}
 main{max-width:640px;margin:0 auto;padding:48px 18px 80px}
-.card{background:#fff;border:1.5px solid var(--ink);border-radius:4px;box-shadow:12px 12px 0 var(--ink);padding:clamp(26px,7vw,52px);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.card{position:relative;background:linear-gradient(#0e0e10e6,#0e0e10e6),url(khoi.svg) center/cover,#0e0e10;border:1.5px solid var(--ink);border-radius:4px;box-shadow:12px 12px 0 var(--ink);padding:clamp(26px,7vw,52px);padding-bottom:96px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(60px) rotate(-2deg)}}
 .stripe{height:6px;margin-bottom:26px;background:linear-gradient(90deg,var(--coral) 25%,var(--butter) 0 50%,var(--mint) 0 75%,var(--sky) 0)}
 h2{font:700 clamp(34px,8vw,48px)/1.3 'Dancing Script',cursive;margin-bottom:18px}
@@ -50,20 +54,24 @@ h2{font:700 clamp(34px,8vw,48px)/1.3 'Dancing Script',cursive;margin-bottom:18px
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="smoke" aria-hidden="true"></div>
 
 <section class="cover" id="cover">
   <p class="eyebrow">Một tấm thiệp nhỏ</p>
   <h1>Happy Birthday<em>Meo yêu</em></h1>
   <div class="dots"><i></i><i></i><i></i><i></i></div>
   <div class="envelope" id="envelope" aria-hidden="true">
-    <svg viewBox="0 0 300 200" preserveAspectRatio="none" fill="none" stroke="#161616" stroke-width="1.5"><path d="M0 0L150 112L300 0M0 200L112 86M300 200L188 86"/></svg>
+    <svg viewBox="0 0 300 200" preserveAspectRatio="none" fill="none" stroke="#f4f1ea" stroke-width="1.5"><path d="M0 0L150 112L300 0M0 200L112 86M300 200L188 86"/></svg>
     <span class="seal">🎂</span>
+    <img class="pup" src="cun.webp" alt="" style="--w:96px;--r:-16deg;left:-48px;top:-58px">
+    <img class="pup" src="cun.webp" alt="" style="--w:96px;--r:16deg;right:-48px;bottom:-44px">
   </div>
   <button class="open" id="open" type="button">Mở thiệp</button>
 </section>
 
 <main id="letter" hidden>
+  <div class="cardwrap">
+  <img class="pup p1" src="cun.webp" alt=""><img class="pup p2" src="cun.webp" alt=""><img class="pup p3" src="cun.webp" alt=""><img class="pup p4" src="cun.webp" alt=""><img class="pup p5" src="cun.webp" alt=""><img class="pup p6" src="cun.webp" alt="">
   <article class="card">
     <div class="stripe"></div>
     <h2>Meo yêu ớiiiiiii,</h2>
@@ -72,6 +80,7 @@ h2{font:700 clamp(34px,8vw,48px)/1.3 'Dancing Script',cursive;margin-bottom:18px
     <p>Chúc cho "vương triều mimi" ngày càng lớn mạnh🔥🔥🔥, cùng nhau phát triển, có được công việc ngon, chúng mình có thật là nhiều tiền và vẫn nuôn bên nhao, vẫn ơm bon sau xe đèo nhau đi thêm nhiều nơi nữa nhén🥰.</p>
     <p class="bye" id="bye">Lớp du chu cà moah <span style="white-space:nowrap">😘😘😘</span></p>
   </article>
+  </div>
   <div class="gap" aria-hidden="true">﹀</div>
   <p class="ps" id="ps">*mốt anh có khởi nghĩa đả đảo chính quyền thì đừn coá cản anh lại nhén coan 🐯🧻</p>
 </main>
@@ -79,7 +88,7 @@ h2{font:700 clamp(34px,8vw,48px)/1.3 'Dancing Script',cursive;margin-bottom:18px
 <script>
 const $ = id => document.getElementById(id);
 function confetti(){
-  const colors = ['#ff7a6b','#ffd166','#8fd3b6','#8ec5ff','#ffb3c7','#161616'];
+  const colors = ['#ff7a6b','#ffd166','#8fd3b6','#8ec5ff','#ffb3c7','#ffffff'];
   for (let i = 0; i < 90; i++) {
     const c = document.createElement('i');
     const s = 6 + Math.random() * 8;
